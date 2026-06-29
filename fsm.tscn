@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dx20kpk7scwft"]
+
+[ext_resource type="Script" uid="uid://g2w6u3vh5bw3" path="res://Scripts/StateMachine.cs" id="1_owlxk"]
+[ext_resource type="Script" uid="uid://cli12ixnhhp1l" path="res://Scripts/GreenState.cs" id="2_qax22"]
+[ext_resource type="Script" uid="uid://byduijuifnolc" path="res://Scripts/OrangeState.cs" id="3_5d25r"]
+[ext_resource type="Script" uid="uid://bh2fcwnpqqisk" path="res://Scripts/RedState.cs" id="4_45rgv"]
+
+[node name="FSM" type="Node" unique_id=1875578207]
+script = ExtResource("1_owlxk")
+intialState = NodePath("Green")
+
+[node name="Green" type="Node" parent="." unique_id=320888730]
+script = ExtResource("2_qax22")
+
+[node name="Light" type="OmniLight3D" parent="Green" unique_id=320852740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06558585, 1.0032803, 0)
+light_color = Color(0, 1, 0, 1)
+light_energy = 0.35
+
+[node name="Timer" type="Timer" parent="Green" unique_id=227368077]
+wait_time = 2.0
+one_shot = true
+
+[node name="Orange" type="Node" parent="." unique_id=834384261]
+script = ExtResource("3_5d25r")
+
+[node name="Light" type="OmniLight3D" parent="Orange" unique_id=1008820118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06558585, 5.0612464, 0)
+light_color = Color(0.85956395, 0.42102215, 7.70092e-07, 1)
+light_energy = 0.35
+
+[node name="Timer" type="Timer" parent="Orange" unique_id=1938272627]
+wait_time = 2.0
+one_shot = true
+
+[node name="Red" type="Node" parent="." unique_id=1412770244]
+script = ExtResource("4_45rgv")
+
+[node name="Light" type="OmniLight3D" parent="Red" unique_id=734917222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06558585, 8.672436, 0)
+light_color = Color(1, 0, 0, 1)
+light_energy = 0.35
+
+[node name="Timer" type="Timer" parent="Red" unique_id=166442435]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="Green/Timer" to="Green" method="_OnTimerTimeout"]
+[connection signal="timeout" from="Orange/Timer" to="Orange" method="_OnTimerTimeout"]
+[connection signal="timeout" from="Red/Timer" to="Red" method="_OnTimerTimeout"]
